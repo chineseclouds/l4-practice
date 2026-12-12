@@ -13,6 +13,11 @@ def char_count(text: str, ignore_whitespace: bool = False) -> int:
     return len(text)
 
 
+def line_count(text: str) -> int:
+    """Number of lines in text, as split by str.splitlines()."""
+    return len(text.splitlines())
+
+
 def truncate(text: str, max_len: int, suffix: str = "…") -> str:
     """Shorten text to at most max_len characters, ending with suffix if cut."""
     if max_len < len(suffix):

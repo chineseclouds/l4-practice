@@ -1,6 +1,6 @@
 import pytest
 
-from l4tools import char_count, truncate, word_count
+from l4tools import char_count, line_count, truncate, word_count
 
 
 def test_word_count_basic():
@@ -28,6 +28,22 @@ def test_char_count_ignore_whitespace():
 def test_char_count_non_ascii():
     assert char_count("你好") == 2
     assert char_count("你 好", ignore_whitespace=True) == 2
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("", 0),
+        ("a", 1),
+        ("a\n", 1),
+        ("a\nb", 2),
+        ("a\r\nb", 2),
+        ("a\n\nb", 3),
+    ],
+)
+def test_line_count(text, expected):
+    assert line_count(text) == expected
+    assert line_count(text) == len(text.splitlines())
 
 
 def test_truncate_shorter_than_limit():
