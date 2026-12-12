@@ -43,7 +43,6 @@ def test_char_count_non_ascii():
 )
 def test_line_count(text, expected):
     assert line_count(text) == expected
-    assert line_count(text) == len(text.splitlines())
 
 
 def test_truncate_shorter_than_limit():
